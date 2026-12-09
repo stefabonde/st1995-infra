@@ -5,6 +5,8 @@
 server {
     listen 443 ssl;
     server_name manualsweb.stagingrail.com;
+    # Copia di prova: fuori dai motori di ricerca (le location con add_header proprio lo hanno già)
+    add_header X-Robots-Tag "noindex, nofollow" always;
     client_max_body_size 100m;
 
     # 1. Usati da programmi e link gia' distribuiti: serviti dal gestionale come prima

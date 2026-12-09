@@ -4,7 +4,7 @@
 # link a PDF ed etichette, file in /uploads) sono ancora serviti da qui.
 server {
     listen 443 ssl;
-    server_name manualsweb.it www.manualsweb.it;
+    server_name www.manualsweb.it;
     client_max_body_size 100m;
 
     # Verifica del sito in Google Search Console (non togliere: Google la ricontrolla)
@@ -61,6 +61,39 @@ server {
     }
     location / {
         include snippets/proxy-site-prod.conf;
+    }
+
+    ssl_certificate /etc/letsencrypt/live/manualsweb.it/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/manualsweb.it/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+}
+# manualsweb.it senza www: rimanda a www.manualsweb.it (un solo indirizzo per Google).
+# I percorsi usati da programmi e link già distribuiti restano serviti anche qui, senza rimando.
+server {
+    listen 443 ssl;
+    server_name manualsweb.it;
+    client_max_body_size 100m;
+
+    location ~ ^/(download-offline|download-sqlite-offline|download-only-sqlite-offline) {
+        limit_req zone=offline burst=2 nodelay;
+        limit_req_status 429;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        include snippets/proxy-gestionale-prod.conf;
+    }
+    location ~ ^/(pdf/external|etichetta-external)/ {
+        limit_req zone=pubdocs burst=10 nodelay;
+        limit_req_status 429;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        include snippets/proxy-gestionale-prod.conf;
+    }
+    location = /login-app {
+        limit_req zone=login burst=10 nodelay;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        include snippets/proxy-gestionale-prod.conf;
+    }
+    location / {
+        return 301 https://www.manualsweb.it$request_uri;
     }
 
     ssl_certificate /etc/letsencrypt/live/manualsweb.it/fullchain.pem;
