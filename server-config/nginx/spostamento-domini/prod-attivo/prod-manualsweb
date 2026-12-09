@@ -13,6 +13,12 @@ server {
         return 200 "google-site-verification: google65ddf39511cd79d9.html";
     }
 
+    # Verifica del sito in Bing Webmaster Tools (non togliere)
+    location = /BingSiteAuth.xml {
+        default_type application/xml;
+        return 200 '<?xml version="1.0"?>\n<users>\n\t<user>18F2111F24AA1B3FBB747BD02CA7E1C8</user>\n</users>\n';
+    }
+
     # 1. Usati da programmi e link gia' distribuiti: serviti dal gestionale come prima
     location ~ ^/(download-offline|download-sqlite-offline|download-only-sqlite-offline) {
         limit_req zone=offline burst=2 nodelay;
