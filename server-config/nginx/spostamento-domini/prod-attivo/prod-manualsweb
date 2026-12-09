@@ -47,11 +47,13 @@ server {
     #    dei manuali linkati con l'indirizzo vecchio, es. /uploads/...)
     location ~ ^/(uploads|assets|bundles|images|fonts|libraries|components|favicon|liberation_sans|layout|settings|views)/ {
         include snippets/proxy-site-prod.conf;
+        expires $scadenza_statici;
         proxy_intercept_errors on;
         error_page 404 = @gestionale;
     }
     location ~* \.(css|js|map|json|png|jpe?g|gif|svg|webp|ico|pdf|zip|exe|glb|woff2?|ttf|eot)$ {
         include snippets/proxy-site-prod.conf;
+        expires $scadenza_statici;
         proxy_intercept_errors on;
         error_page 404 = @gestionale;
     }
