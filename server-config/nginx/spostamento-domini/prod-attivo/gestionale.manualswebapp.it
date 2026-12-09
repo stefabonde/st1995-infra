@@ -3,6 +3,11 @@
 server {
     listen 443 ssl;
     server_name gestionale.manualswebapp.it;
+
+    # Pacchetti dell'app offline lasciati in web/uploads dal vecchio codice: mai pubblici (09/12/2026)
+    location ~ ^/uploads/[^/]+\.zip$ {
+        return 404;
+    }
     client_max_body_size 100m;
     # Il gestionale non deve finire nei motori di ricerca
     add_header X-Robots-Tag "noindex, nofollow" always;

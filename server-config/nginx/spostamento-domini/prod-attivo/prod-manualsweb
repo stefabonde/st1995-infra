@@ -5,6 +5,11 @@
 server {
     listen 443 ssl;
     server_name www.manualsweb.it;
+
+    # Pacchetti dell'app offline lasciati in web/uploads dal vecchio codice: mai pubblici (09/12/2026)
+    location ~ ^/uploads/[^/]+\.zip$ {
+        return 404;
+    }
     client_max_body_size 100m;
 
     # Verifica del sito in Google Search Console (non togliere: Google la ricontrolla)
@@ -81,6 +86,11 @@ server {
 server {
     listen 443 ssl;
     server_name manualsweb.it;
+
+    # Pacchetti dell'app offline lasciati in web/uploads dal vecchio codice: mai pubblici (09/12/2026)
+    location ~ ^/uploads/[^/]+\.zip$ {
+        return 404;
+    }
     client_max_body_size 100m;
 
     location ~ ^/(download-offline|download-sqlite-offline|download-only-sqlite-offline) {

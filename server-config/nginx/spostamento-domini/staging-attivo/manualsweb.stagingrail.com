@@ -5,6 +5,11 @@
 server {
     listen 443 ssl;
     server_name manualsweb.stagingrail.com;
+
+    # Pacchetti dell'app offline lasciati in web/uploads dal vecchio codice: mai pubblici (09/12/2026)
+    location ~ ^/uploads/[^/]+\.zip$ {
+        return 404;
+    }
     # Copia di prova: fuori dai motori di ricerca (le location con add_header proprio lo hanno già)
     add_header X-Robots-Tag "noindex, nofollow" always;
     client_max_body_size 100m;
