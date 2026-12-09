@@ -3,6 +3,11 @@
 server {
     listen 443 ssl;
     server_name www.st1995.it st1995.it;
+    # Verifica del sito in Google Search Console (non togliere: serve per il "Cambio di indirizzo")
+    location = /google65ddf39511cd79d9.html {
+        default_type text/html;
+        return 200 "google-site-verification: google65ddf39511cd79d9.html";
+    }
     location ~ ^/admin(/.*)?$ {
         return 301 https://www.manualsweb.it/cms$1;
     }

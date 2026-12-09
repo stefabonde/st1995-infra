@@ -7,6 +7,12 @@ server {
     server_name manualsweb.it www.manualsweb.it;
     client_max_body_size 100m;
 
+    # Verifica del sito in Google Search Console (non togliere: Google la ricontrolla)
+    location = /google65ddf39511cd79d9.html {
+        default_type text/html;
+        return 200 "google-site-verification: google65ddf39511cd79d9.html";
+    }
+
     # 1. Usati da programmi e link gia' distribuiti: serviti dal gestionale come prima
     location ~ ^/(download-offline|download-sqlite-offline|download-only-sqlite-offline) {
         limit_req zone=offline burst=2 nodelay;
