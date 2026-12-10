@@ -10,7 +10,7 @@ Questa guida NON contiene password: dove servono, indica dove trovarle.
 | Codice applicazioni (manualsweb, manualswebapp, site, st1995-app, machine-ledger, appoffline) | GitHub (stefabonde/…) | tutto pushato; branch main = staging, prod via workflow. app.st1995.it spenta dal 19/11/2026 (pagina statica, vedi §4.4) |
 | Dump DB (16 DB, giornalieri/settimanali/mensili) | server `/var/www/production/manualswebapp-prod/backups` + copia settimanale su Google Drive (cifrata) | Drive: da attivare (vedi §7) |
 | Allegati manualsweb (uploads, ~850 MB) | idem, `uploads_*.tar.gz` | |
-| Config server (nginx, letsencrypt, `/root/.secrets`, `.env`, parameters.yml, docker-compose, utenti MySQL, uploads machineledger) | `server-config_*.tar.gz` e `machineledger-uploads_*.tar.gz`, creati dallo script `scripts/server-config-snapshot.sh`, caricati su Drive insieme al backup | contiene segreti: solo su Drive cifrato |
+| Config server (nginx, letsencrypt, `/root/.secrets`, `.env`, parameters.yml, docker-compose, utenti MySQL, uploads machineledger, immagini dei contenuti del sito) | `server-config_*.tar.gz`, `machineledger-uploads_*.tar.gz` e `site-uploads_*.tar.gz` (cartella `<data>/config` su Drive), creati dallo script `scripts/server-config-snapshot.sh`, caricati su Drive insieme al backup | contiene segreti: solo su Drive cifrato |
 | Script server, crontab, config di riferimento, questa guida | repo privato `stefabonde/st1995-infra` (questa cartella) | allineato al server il 19/11/2026 |
 | GitHub Secrets (REMOTE_HOST, SSH key, password DB, JWT, …) | NON leggibili da GitHub: inventario nel password manager | vedi §2 |
 | `rclone.conf` (token Drive + password cifratura) | password manager + copia offline | senza questo i backup su Drive NON si aprono |

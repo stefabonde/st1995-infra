@@ -1,8 +1,8 @@
 #!/bin/bash
 # Fotografia della configurazione del server che NON sta su GitHub, per il disaster recovery.
 # Crea in /root/server-snapshots: server-config_<ts>.tar.gz (config, .env, segreti, inventario)
-# e machineledger-uploads_<ts>.tar.gz. Contiene segreti: cartella 700, i file vanno solo su Drive CIFRATO.
-# Stampa i due percorsi creati (uno per riga). Tiene in locale solo gli ultimi 2 snapshot.
+# machineledger-uploads_<ts>.tar.gz e site-uploads_<ts>.tar.gz (immagini dei contenuti del sito, dal 09/12/2026). Contiene segreti: cartella 700, i file vanno solo su Drive CIFRATO.
+# Stampa i percorsi creati (uno per riga). Tiene in locale solo gli ultimi 2 snapshot.
 set -u
 umask 077
 OUT=/root/server-snapshots
@@ -54,9 +54,16 @@ if [ -d /var/www/production/machineledger-prod/uploads ]; then
 else
   echo "ATTENZIONE: uploads machineledger non trovati" >&2; ML=""
 fi
+# ---- immagini dei contenuti del sito (web/uploads: non coperte da backup-db.sh) ----
+SU="$OUT/site-uploads_$TS.tar.gz"
+if [ -d /var/www/production/site-prod/web/uploads ]; then
+  tar -czf "$SU" -C /var/www/production/site-prod/web/uploads . 2>/dev/null || RC=1
+else
+  echo "ATTENZIONE: uploads del sito non trovati" >&2; SU=""
+fi
 rm -rf "$W"
 # tieni solo gli ultimi 2 snapshot in locale
-for pat in "server-config_*.tar.gz" "machineledger-uploads_*.tar.gz"; do ls -t $OUT/$pat 2>/dev/null | tail -n +3 | xargs -r rm -f; done
+for pat in "server-config_*.tar.gz" "machineledger-uploads_*.tar.gz" "site-uploads_*.tar.gz"; do ls -t $OUT/$pat 2>/dev/null | tail -n +3 | xargs -r rm -f; done
 [ -s "$CFG" ] || exit 1
-echo "$CFG"; [ -n "$ML" ] && echo "$ML"
+echo "$CFG"; [ -n "$ML" ] && echo "$ML"; [ -n "$SU" ] && echo "$SU"
 exit $RC
